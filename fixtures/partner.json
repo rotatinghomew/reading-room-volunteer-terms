@@ -1,0 +1,318 @@
+{
+  "initialScene": "spring",
+  "routes": {
+    "GET /scim/v2/Users": {
+      "body": {
+        "schemas": [
+          "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+        ],
+        "totalResults": 2,
+        "startIndex": 1,
+        "itemsPerPage": 2,
+        "peopleThrough": 18,
+        "Resources": [
+          {
+            "schemas": [
+              "urn:ietf:params:scim:schemas:core:2.0:User"
+            ],
+            "id": "spring-31",
+            "userName": "v31@roster.example.test",
+            "externalId": "v31",
+            "active": true,
+            "meta": {
+              "version": "W/\"1\""
+            }
+          },
+          {
+            "schemas": [
+              "urn:ietf:params:scim:schemas:core:2.0:User"
+            ],
+            "id": "spring-72",
+            "userName": "v72@roster.example.test",
+            "externalId": "v72",
+            "active": true,
+            "meta": {
+              "version": "W/\"1\""
+            }
+          }
+        ]
+      },
+      "status": 200
+    },
+    "GET /scim/events": {
+      "body": {
+        "through": 18,
+        "events": []
+      },
+      "status": 200
+    },
+    "GET /schedule/full": {
+      "body": {
+        "site": "north",
+        "complete": true,
+        "through": 19,
+        "rows": [
+          {
+            "site": "north",
+            "person": "v31",
+            "term": "spring-31",
+            "duty": "lab-setup",
+            "from": "2026-11-28T09:00:00.000Z",
+            "until": "2026-11-28T09:30:00.000Z"
+          },
+          {
+            "site": "north",
+            "person": "v31",
+            "term": "spring-31",
+            "duty": "reading",
+            "from": "2026-11-28T09:00:00.000Z",
+            "until": "2026-11-28T09:30:00.000Z"
+          }
+        ]
+      },
+      "status": 200
+    },
+    "GET /schedule/deltas": {
+      "body": {
+        "site": "north",
+        "through": 19,
+        "events": []
+      },
+      "status": 200
+    },
+    "GET /checkins": {
+      "body": [
+        {
+          "id": "att-3",
+          "person": "v31",
+          "term": "spring-31",
+          "duty": "lab-setup",
+          "site": "north",
+          "at": "2026-11-28T09:01:00.000Z"
+        }
+      ],
+      "status": 200
+    },
+    "GET /people/proofs": {
+      "body": {
+        "key": {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "ZSMhmjyK-Kdk3d_4hVy3z-D8ts6M2fWlFXeWUl8Kj30",
+          "kid": "volunteer-desk",
+          "alg": "EdDSA"
+        },
+        "examples": [
+          "eyJhbGciOiJFZERTQSIsImtpZCI6InZvbHVudGVlci1kZXNrIiwidHlwIjoiSldUIn0.eyJpc3MiOiJ2b2x1bnRlZXItZGVzayIsImF1ZCI6InRlcm0tZW5yb2xsbWVudCIsInN1YiI6InYzMSIsImp0aSI6InZpc2l0LXYzMSIsImlhdCI6MTc5NTg1NjQwMCwiZXhwIjoxNzk1ODYxODAwfQ.cHM7vFQZg3Nmemu5su2euhyPaHnyzj0Vh1y98lXexQK4KHWJlfID7Hn9yiqgS4L6wdGoYa130TXzTQX1FsgiCw",
+          "eyJhbGciOiJFZERTQSIsImtpZCI6InZvbHVudGVlci1kZXNrIiwidHlwIjoiSldUIn0.eyJpc3MiOiJ2b2x1bnRlZXItZGVzayIsImF1ZCI6InRlcm0tZW5yb2xsbWVudCIsInN1YiI6InY3MiIsImp0aSI6InZpc2l0LXY3MiIsImlhdCI6MTc5NTg1NjQwMCwiZXhwIjoxNzk1ODYxODAwfQ.E8kr6kVsAIfyPW1ZOVK6iN0bHYV5eMUwVxtcU_-j77bfrXzFw-7MtUTb51dbvd4plh0retaLOkf3G0DS3GMLDA",
+          "eyJhbGciOiJFZERTQSIsImtpZCI6InZvbHVudGVlci1kZXNrIiwidHlwIjoiSldUIn0.eyJpc3MiOiJ2b2x1bnRlZXItZGVzayIsImF1ZCI6InRlcm0tZW5yb2xsbWVudCIsInN1YiI6InY5MyIsImp0aSI6InZpc2l0LXY5MyIsImlhdCI6MTc5NTg1NjQwMCwiZXhwIjoxNzk1ODYxODAwfQ.IFDe4KYYf517Ruqi_kKLiWBINRaBNiIwS0vkI9LDJfrwyv85QYe7kq1zZkcbaw518Yhd6KZzXIDxGMxu-yz1BA"
+        ]
+      },
+      "status": 200
+    }
+  },
+  "scenes": {
+    "spring": {
+      "time": "2026-11-28T09:01:00.000Z",
+      "routes": {}
+    },
+    "advanceRoster": {
+      "time": "2026-11-28T09:08:00.000Z",
+      "routes": {
+        "GET /schedule/full": {
+          "body": {
+            "site": "north",
+            "complete": false,
+            "through": 22,
+            "rows": [
+              {
+                "site": "north",
+                "person": "v31",
+                "term": "summer-31",
+                "duty": "reading",
+                "from": "2026-11-28T09:10:00.000Z",
+                "until": "2026-11-28T09:40:00.000Z"
+              }
+            ]
+          },
+          "status": 200
+        },
+        "GET /schedule/deltas": {
+          "body": {
+            "site": "north",
+            "through": 22,
+            "events": [
+              {
+                "seq": 22,
+                "action": "upsert",
+                "row": {
+                  "site": "north",
+                  "person": "v31",
+                  "term": "summer-31",
+                  "duty": "reading",
+                  "from": "2026-11-28T09:10:00.000Z",
+                  "until": "2026-11-28T09:40:00.000Z"
+                }
+              },
+              {
+                "seq": 22,
+                "action": "upsert",
+                "row": {
+                  "site": "north",
+                  "person": "v31",
+                  "term": "summer-31",
+                  "duty": "reading",
+                  "from": "2026-11-28T09:10:00.000Z",
+                  "until": "2026-11-28T09:40:00.000Z"
+                }
+              }
+            ]
+          },
+          "status": 200
+        }
+      }
+    },
+    "peopleArrived": {
+      "time": "2026-11-28T09:10:00.000Z",
+      "routes": {
+        "GET /scim/events": {
+          "body": {
+            "through": 20,
+            "events": [
+              {
+                "seq": 19,
+                "op": "replace",
+                "resource": {
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:User"
+                  ],
+                  "id": "spring-31",
+                  "userName": "v31@roster.example.test",
+                  "externalId": "v31",
+                  "active": false,
+                  "meta": {
+                    "version": "W/\"2\""
+                  }
+                }
+              },
+              {
+                "seq": 20,
+                "op": "add",
+                "resource": {
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:User"
+                  ],
+                  "id": "summer-31",
+                  "userName": "v31@roster.example.test",
+                  "externalId": "v31",
+                  "active": true,
+                  "meta": {
+                    "version": "W/\"1\""
+                  }
+                }
+              }
+            ]
+          },
+          "status": 200
+        }
+      }
+    },
+    "rosterComplete": {
+      "time": "2026-11-28T09:12:00.000Z",
+      "routes": {
+        "GET /schedule/full": {
+          "body": {
+            "site": "north",
+            "complete": true,
+            "through": 22,
+            "rows": [
+              {
+                "site": "north",
+                "person": "v31",
+                "term": "summer-31",
+                "duty": "reading",
+                "from": "2026-11-28T09:10:00.000Z",
+                "until": "2026-11-28T09:40:00.000Z"
+              }
+            ]
+          },
+          "status": 200
+        },
+        "GET /schedule/deltas": {
+          "body": {
+            "site": "north",
+            "through": 22,
+            "events": [
+              {
+                "seq": 20,
+                "action": "end",
+                "row": {
+                  "site": "north",
+                  "person": "v31",
+                  "term": "spring-31",
+                  "duty": "lab-setup",
+                  "from": "2026-11-28T09:00:00.000Z",
+                  "until": "2026-11-28T09:30:00.000Z"
+                }
+              },
+              {
+                "seq": 21,
+                "action": "end",
+                "row": {
+                  "site": "north",
+                  "person": "v31",
+                  "term": "spring-31",
+                  "duty": "reading",
+                  "from": "2026-11-28T09:00:00.000Z",
+                  "until": "2026-11-28T09:30:00.000Z"
+                }
+              },
+              {
+                "seq": 22,
+                "action": "upsert",
+                "row": {
+                  "site": "north",
+                  "person": "v31",
+                  "term": "summer-31",
+                  "duty": "reading",
+                  "from": "2026-11-28T09:10:00.000Z",
+                  "until": "2026-11-28T09:40:00.000Z"
+                }
+              }
+            ]
+          },
+          "status": 200
+        }
+      }
+    },
+    "corrected": {
+      "time": "2026-11-28T09:15:00.000Z",
+      "routes": {
+        "GET /scim/events": {
+          "body": {
+            "through": 21,
+            "events": [
+              {
+                "seq": 21,
+                "op": "replace",
+                "resource": {
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:User"
+                  ],
+                  "id": "summer-31",
+                  "userName": "v93@roster.example.test",
+                  "externalId": "v93",
+                  "active": true,
+                  "meta": {
+                    "version": "W/\"2\""
+                  }
+                }
+              }
+            ]
+          },
+          "status": 200
+        }
+      }
+    }
+  }
+}

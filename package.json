@@ -1,0 +1,13 @@
+{
+  "name": "volunteer-terms",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0 <23"
+  },
+  "scripts": {
+    "fixture": "node local/partner.mjs",
+    "test": "node --test local/partner.test.mjs"
+  }
+}
